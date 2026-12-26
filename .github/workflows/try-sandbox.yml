@@ -1,0 +1,35 @@
+# Tries, on a machine that is thrown away, whether Ubuntu's own profile lets `evolve fetch` have its sandbox.
+name: try-sandbox
+on:
+  push:
+    branches: [try-sandbox]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -qy bubblewrap apparmor apparmor-profiles zstd
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+          ls /etc/apparmor.d | grep -i bwrap || true
+      - name: Without the profile it refuses
+        run: |
+          evolve/evolve toolchain ~/.local/share/evolve/toolchain VelobyteAI/EVOLVE
+          if evolve/evolve fetch library goes_first; then echo "::warning::fetch had a sandbox already"; fi
+          git status --short
+      - name: With it, it proves and adds
+        run: |
+          sudo install -m 644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          rm -rf library/goes_first library/scoring
+          evolve/evolve fetch library goes_first
+          git status --short; test -f library/goes_first/package.evolve
