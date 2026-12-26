@@ -26,4 +26,4 @@ jobs:
     if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     permissions:
       id-token: write
-    uses: VelobyteAI/EVOLVE/.github/workflows/graphide.yml@45d9e3ef68de0693d0d6b7f219556b4d40085cf4
+    uses: VelobyteAI/EVOLVE/.github/workflows/graphide.yml@3f9650328cfcdf8475629fa847ef7af9374a6623

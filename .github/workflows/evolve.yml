@@ -24,7 +24,7 @@ jobs:
       checks: write
       contents: write
       pull-requests: write
-    uses: VelobyteAI/EVOLVE/.github/workflows/lane.yml@45d9e3ef68de0693d0d6b7f219556b4d40085cf4
+    uses: VelobyteAI/EVOLVE/.github/workflows/lane.yml@3f9650328cfcdf8475629fa847ef7af9374a6623
     with:
       engine: evolve
       pull: ${{ inputs.pull }}
