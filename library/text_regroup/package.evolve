@@ -1,0 +1,3 @@
+(package text_regroup
+  (use text)
+  (know join_regroups ((x Bytes) (y Bytes) (z Bytes)) () ((same (text.join (text.join x y) z) (text.join x (text.join y z))))))
