@@ -1,4 +1,4 @@
 [submodule "evolve"]
 	path = evolve
 	url = https://github.com/VelobyteAI/EVOLVE
-	branch = evolve/outsider
+	branch = main
