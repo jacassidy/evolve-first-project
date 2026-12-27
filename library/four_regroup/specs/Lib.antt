@@ -1,0 +1,11 @@
+from Rattle.text.specs use join
+from RattleGenerated.Prelude use List, [], ℕ, ◌∷◌, ◌≡◌
+from std.Path use ap, refl
+
+three : (x : List ℕ) → (y : List ℕ) → (z : List ℕ) → join (join x y) z ≡ join x (join y z)
+three [] y z = refl
+three (b ∷ r) y z = ap (λ t. b ∷ t) (three r y z)
+
+pub join_regroups_four : (w : List ℕ) → (x : List ℕ) → (y : List ℕ) → (z : List ℕ) → join (join (join w x) y) z ≡ join w (join x (join y z))
+join_regroups_four [] x y z = three x y z
+join_regroups_four (b ∷ r) x y z = ap (λ t. b ∷ t) (join_regroups_four r x y z)
